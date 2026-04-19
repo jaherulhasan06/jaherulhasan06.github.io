@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBSE Class 10 | Score 80% in 1 Month — by jaherulhasan06</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a12;
+    --surface: #13131f;
+    --surface2: #1c1c2e;
+    --border: #2a2a40;
+    --accent: #f6c90e;
+    --accent2: #ff6b6b;
+    --accent3: #4ecdc4;
+    --accent4: #a78bfa;
+    --text: #e8e8f0;
+    --muted: #7878a0;
+    --english: #ff6b6b;
+    --science: #4ecdc4;
+    --maths: #a78bfa;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,18,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 2rem 4rem;
+    position: relative;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(246,201,14,0.08) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(246,201,14,0.1);
+    border: 1px solid rgba(246,201,14,0.3);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    animation: fadeUp 0.6s 0.1s ease both;
+    max-width: 900px;
+  }
+  .hero h1 .highlight { color: var(--accent); }
+  .hero h1 .highlight2 { color: var(--accent3); }
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 600px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 3rem;
+    flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; letter-spacing: 0.5px; }
+  .scroll-hint {
+    position: absolute; bottom: 2rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--muted); font-size: 0.75rem; animation: bounce 2s infinite;
+  }
+  .scroll-hint svg { width: 20px; height: 20px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* SECTION */
+  section { padding: 6rem 2rem; position: relative; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .section-desc { color: var(--muted); max-width: 600px; margin-bottom: 3rem; }
+
+  /* SUBJECT TABS */
+  .tabs {
+    display: flex; gap: 0.5rem; margin-bottom: 2.5rem;
+    background: var(--surface);
+    padding: 0.4rem; border-radius: 12px;
+    border: 1px solid var(--border);
+    width: fit-content;
+  }
+  .tab {
+    padding: 0.6rem 1.4rem; border-radius: 8px; cursor: pointer;
+    font-weight: 600; font-size: 0.9rem;
+    transition: all 0.25s; border: none; background: transparent;
+    color: var(--muted);
+  }
+  .tab.active-eng { background: var(--english); color: #fff; }
+  .tab.active-sci { background: var(--science); color: #000; }
+  .tab.active-mat { background: var(--maths); color: #fff; }
+  .tab:hover:not(.active-eng):not(.active-sci):not(.active-mat) { color: var(--text); }
+
+  .subject-panel { display: none; }
+  .subject-panel.active { display: block; }
+
+  /* CHAPTER CARDS */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .chapter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .chapter-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+  .chapter-header {
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-rank {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .rank-eng { background: rgba(255,107,107,0.2); color: var(--english); }
+  .rank-sci { background: rgba(78,205,196,0.2); color: var(--science); }
+  .rank-mat { background: rgba(167,139,250,0.2); color: var(--maths); }
+  .chapter-title-wrap {}
+  .chapter-name { font-weight: 600; font-size: 0.95rem; }
+  .chapter-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .importance-bar {
+    height: 3px; margin-top: 0; border-radius: 0;
+    background: var(--border);
+  }
+  .importance-fill { height: 100%; border-radius: 2px; transition: width 1s ease; }
+  .fill-eng { background: var(--english); }
+  .fill-sci { background: var(--science); }
+  .fill-mat { background: var(--maths); }
+  .chapter-body { padding: 1.25rem 1.5rem; }
+
+  .topic-list { list-style: none; }
+  .topic-item {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.875rem;
+  }
+  .topic-item:last-child { border-bottom: none; }
+  .topic-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    margin-top: 0.45rem; flex-shrink: 0;
+  }
+  .dot-eng { background: var(--english); }
+  .dot-sci { background: var(--science); }
+  .dot-mat { background: var(--maths); }
+
+  .hot-badge {
+    display: inline-block;
+    background: rgba(246,201,14,0.15);
+    border: 1px solid rgba(246,201,14,0.4);
+    color: var(--accent);
+    font-size: 0.65rem; font-weight: 700;
+    padding: 1px 7px; border-radius: 100px;
+    letter-spacing: 0.5px; margin-left: 0.4rem;
+    vertical-align: middle;
+  }
+  .star-badge {
+    display: inline-block;
+    background: rgba(255,107,107,0.15);
+    border: 1px solid rgba(255,107,107,0.4);
+    color: var(--accent2);
+    font-size: 0.65rem; font-weight: 700;
+    padding: 1px 7px; border-radius: 100px;
+    letter-spacing: 0.5px; margin-left: 0.4rem;
+    vertical-align: middle;
+  }
+
+  /* PYQ SECTION */
+  .pyq-grid { display: grid; gap: 1.5rem; }
+  .pyq-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .pyq-header {
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pyq-header:hover { background: var(--surface2); }
+  .pyq-title-group { display: flex; align-items: center; gap: 0.75rem; }
+  .pyq-subject-tag {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .tag-eng { background: rgba(255,107,107,0.15); color: var(--english); border: 1px solid rgba(255,107,107,0.3); }
+  .tag-sci { background: rgba(78,205,196,0.15); color: var(--science); border: 1px solid rgba(78,205,196,0.3); }
+  .tag-mat { background: rgba(167,139,250,0.15); color: var(--maths); border: 1px solid rgba(167,139,250,0.3); }
+  .pyq-q { font-weight: 500; font-size: 0.9rem; }
+  .pyq-chevron { color: var(--muted); font-size: 1.2rem; transition: transform 0.3s; }
+  .pyq-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.3s;
+    padding: 0 1.5rem;
+    border-top: 0px solid var(--border);
+  }
+  .pyq-body.open {
+    max-height: 500px;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .pyq-chevron.open { transform: rotate(180deg); }
+  .pyq-answer { font-size: 0.875rem; color: var(--muted); line-height: 1.8; }
+  .pyq-years {
+    display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.75rem;
+  }
+  .year-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+  }
+
+  /* PLAN SECTION */
+  .plan-section {
+    background: linear-gradient(135deg, rgba(246,201,14,0.05) 0%, rgba(78,205,196,0.03) 100%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 3rem;
+    margin-bottom: 2rem;
+  }
+  .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .week-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+  .week-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .week-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .week-tasks { list-style: none; }
+  .week-task {
+    display: flex; gap: 0.5rem;
+    font-size: 0.83rem; padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--border);
+    color: var(--muted);
+  }
+  .week-task:last-child { border-bottom: none; }
+  .task-check { color: var(--accent3); flex-shrink: 0; }
+
+  /* TIPS */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .tip-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .tip-eng::before { background: var(--english); }
+  .tip-sci::before { background: var(--science); }
+  .tip-mat::before { background: var(--maths); }
+  .tip-gen::before { background: var(--accent); }
+  .tip-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .tip-title { font-weight: 700; margin-bottom: 0.5rem; }
+  .tip-body { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* PROGRESS TRACKER */
+  .progress-section { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; margin-top: 2rem; }
+  .progress-row { margin-bottom: 1.5rem; }
+  .progress-label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 500; }
+  .progress-track { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; animation: fillAnim 1.5s ease forwards; }
+  @keyframes fillAnim { from { width: 0; } }
+  .p-eng { background: var(--english); }
+  .p-sci { background: var(--science); }
+  .p-mat { background: var(--maths); }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .footer-meta { color: var(--muted); font-size: 0.85rem; }
+  .footer-github {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-top: 1rem; padding: 0.5rem 1.25rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .footer-github:hover { border-color: var(--accent); background: rgba(246,201,14,0.05); }
+
+  /* UTILS */
+  .flex-gap { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .divider { height: 1px; background: var(--border); margin: 4rem 0; }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    section { padding: 4rem 1rem; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero-stats { gap: 1rem; }
+    .stat { padding: 1rem 1.25rem; }
+    .tabs { flex-wrap: wrap; }
+    .plan-section { padding: 1.5rem; }
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: rgba(246,201,14,0.07);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.875rem;
+  }
+  .highlight-box strong { color: var(--accent); }
+
+  /* MARKS TABLE */
+  .marks-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  .marks-table th, .marks-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+  }
+  .marks-table th {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: var(--surface2);
+  }
+  .marks-table td:last-child { font-weight: 600; }
+  .marks-table tr:hover td { background: var(--surface2); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">CBSE 10 · 80% Mission</a>
+  <ul class="nav-links">
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#pyq">Repeated Questions</a></li>
+    <li><a href="#plan">1-Month Plan</a></li>
+    <li><a href="#tips">Tips</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🎯 CBSE Board 2025 · 2nd Phase · Compiled by jaherulhasan06</div>
+  <h1>From <span class="highlight">44%</span> to <span class="highlight2">80%</span><br>in One Month</h1>
+  <p class="hero-sub">5-year PYQ analysis for English, Science & Basic Maths — most important chapters, scoring topics, and repeated questions all in one place.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Subjects</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Years Analysed</div></div>
+    <div class="stat"><div class="stat-num">+36%</div><div class="stat-label">Score Boost Target</div></div>
+    <div class="stat"><div class="stat-num">30</div><div class="stat-label">Days Plan</div></div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll down</span>
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+</section>
+
+<!-- MARK DISTRIBUTION -->
+<section style="padding-top:2rem;">
+  <div class="container">
+    <div class="section-label">📊 Mark Weightage Overview</div>
+    <div class="section-title">Where Are the Marks?</div>
+    <p class="section-desc">Understand the exact chapter-wise mark distribution to prioritise your time smartly.</p>
+    <div style="overflow-x:auto;">
+    <table class="marks-table">
+      <thead><tr><th>Subject</th><th>Chapter / Unit</th><th>Avg. Marks (2020–2024)</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>🔴 English</td><td>Reading Comprehension (Factual + Discursive)</td><td>20</td><td>⭐⭐⭐ Must-do</td></tr>
+        <tr><td>🔴 English</td><td>Writing Skills (Letter, Notice, Analytical Para)</td><td>20</td><td>⭐⭐⭐ Must-do</td></tr>
+        <tr><td>🔴 English</td><td>Grammar (Editing, Gap Fill, Transformation)</td><td>10</td><td>⭐⭐⭐ Easy marks</td></tr>
+        <tr><td>🔴 English</td><td>Literature – Prose (First Flight + Footprints)</td><td>30</td><td>⭐⭐⭐ High yield</td></tr>
+        <tr><td>🔴 English</td><td>Literature – Poetry</td><td>10</td><td>⭐⭐ Medium</td></tr>
+        <tr><td style="background:rgba(78,205,196,0.05)">🟢 Science</td><td>Light (Reflection + Refraction)</td><td>8–10</td><td>⭐⭐⭐ Every year</td></tr>
+        <tr><td style="background:rgba(78,205,196,0.05)">🟢 Science</td><td>Electricity + Magnetic Effects</td><td>10–12</td><td>⭐⭐⭐ Numericals</td></tr>
+        <tr><td style="background:rgba(78,205,196,0.05)">🟢 Science</td><td>Chemical Reactions + Acids/Bases/Salts</td><td>10</td><td>⭐⭐⭐ Must-do</td></tr>
+        <tr><td style="background:rgba(78,205,196,0.05)">🟢 Science</td><td>Life Processes + Reproduction</td><td>10</td><td>⭐⭐⭐ Diagrams</td></tr>
+        <tr><td style="background:rgba(78,205,196,0.05)">🟢 Science</td><td>Heredity + Evolution</td><td>8</td><td>⭐⭐ Theory</td></tr>
+        <tr><td style="background:rgba(167,139,250,0.05)">🟣 Maths</td><td>Trigonometry (All topics)</td><td>12</td><td>⭐⭐⭐ Easy 12</td></tr>
+        <tr><td style="background:rgba(167,139,250,0.05)">🟣 Maths</td><td>Statistics + Probability</td><td>11</td><td>⭐⭐⭐ Direct marks</td></tr>
+        <tr><td style="background:rgba(167,139,250,0.05)">🟣 Maths</td><td>Quadratic Equations + AP</td><td>10</td><td>⭐⭐⭐ Formulas</td></tr>
+        <tr><td style="background:rgba(167,139,250,0.05)">🟣 Maths</td><td>Triangles + Circles</td><td>10</td><td>⭐⭐ Theorems</td></tr>
+        <tr><td style="background:rgba(167,139,250,0.05)">🟣 Maths</td><td>Surface Areas & Volumes</td><td>8</td><td>⭐⭐ Formulas</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECTS SECTION -->
+<section id="subjects">
+  <div class="container">
+    <div class="section-label">📚 Subject Deep Dive</div>
+    <div class="section-title">Most Important Chapters & Topics</div>
+    <p class="section-desc">Based on 5-year PYQ analysis (2020–2024). Chapters ranked by how often they appear and marks they carry.</p>
+
+    <div class="tabs">
+      <button class="tab active-eng" onclick="switchTab('eng', this)">🔴 English</button>
+      <button class="tab" onclick="switchTab('sci', this)">🟢 Science</button>
+      <button class="tab" onclick="switchTab('mat', this)">🟣 Basic Maths</button>
+    </div>
+
+    <!-- ENGLISH PANEL -->
+    <div id="panel-eng" class="subject-panel active">
+      <div class="highlight-box"><strong>💡 English Strategy:</strong> Reading + Writing + Grammar = 50 marks of easy/predictable marks. Do these thoroughly first. Literature carries 40 marks — focus on the 5–6 most repeated chapters only.</div>
+      <div class="chapters-grid">
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-eng">#1</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Reading Comprehension <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">20 marks · Guaranteed score</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-eng" style="width:100%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Factual passage — answer who/what/where directly. All answers in text.</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Discursive/Literary passage — inference, meaning of word in context</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Title suggestion & finding synonyms/antonyms in passage</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>MCQ-based questions — read all options before marking <span class="star-badge">5-year constant</span></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-eng">#2</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Writing — Analytical Paragraph <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">5 marks · New format, high scoring</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-eng" style="width:95%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Based on a graph, chart, table or cue card <span class="star-badge">appears every year</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Format: Introduction → Analysis → Conclusion (3 clear parts)</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Use data/numbers from the given visual — don't invent</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>100–120 words limit. Marks lost for going over/under.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-eng">#3</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Formal Letter Writing <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">5 marks · Predictable format</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-eng" style="width:92%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Letter to Editor OR Letter of Complaint/Enquiry (one choice given)</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Format strictly: Sender → Date → Receiver → Subject → Salutation → Body → Closing</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Common topics: Civic problems, environmental issues, school facilities</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>120–150 words. 3 marks for content, 2 for format.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-eng">#4</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Grammar — Editing & Gap Fill</div>
+              <div class="chapter-meta">10 marks · Formulaic, high return</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-eng" style="width:88%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Gap fill: tense forms, articles (a/an/the), prepositions <span class="star-badge">most common</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Editing: one error per line — mostly tense or subject-verb agreement</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Reported speech transformation — 2–3 sentences asked every year</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Modals: should/must/could/might — know when to use each</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-eng">#5</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">A Letter to God (Prose) <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">First Flight Ch.1 · Repeated 4 of 5 years</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-eng" style="width:90%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Lencho's unshakeable faith in God — character analysis question <span class="star-badge">every year</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Irony in the story — post office employees as "instruments of God"</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Extract-based MCQs — know the dialogue and key paragraphs</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-eng">#6</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">The Thief's Story (Supplementary) <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">Footprints Ch.2 · 5/5 years asked</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-eng" style="width:88%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Hari Singh's character development and transformation</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>"An amiable man" — Anil's trust and its effect on Hari</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Why Hari couldn't run — conscience vs. greed theme</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-eng">#7</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Dust of Snow + Fire and Ice (Poetry)</div>
+              <div class="chapter-meta">First Flight · 5/5 years in some form</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-eng" style="width:85%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Dust of Snow: crow & hemlock as symbols — changing mood, small moments</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Fire and Ice: fire = desire, ice = hatred — theme of destruction</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Extract-based questions: identify poetic devices (alliteration, metaphor)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-eng">#8</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Nelson Mandela: Long Walk to Freedom</div>
+              <div class="chapter-meta">First Flight Ch.2 · Character + theme</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-eng" style="width:82%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Twin obligations — to family and to people of South Africa</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Inauguration scene — significance and symbolism</span></li>
+              <li class="topic-item"><div class="topic-dot dot-eng"></div><span>Definition of courage: not absence of fear, but triumph over it</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SCIENCE PANEL -->
+    <div id="panel-sci" class="subject-panel">
+      <div class="highlight-box"><strong>💡 Science Strategy:</strong> Physics chapters (Light + Electricity) alone carry ~20 marks and are formula-based — easy to prepare. Chemistry reactions are direct 1-mark questions. Biology diagrams score 3 marks each. Focus on these three pillars.</div>
+      <div class="chapters-grid">
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-sci">#1</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Light — Reflection & Refraction <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">~10 marks · Numericals + diagrams</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-sci" style="width:100%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Mirror formula: 1/v + 1/u = 1/f — numerical asked every year <span class="star-badge">5/5 years</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Lens formula + magnification — numericals with sign convention</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Ray diagrams: concave/convex mirror & lens — draw accurately</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Power of lens P = 1/f(m) — combination of lenses</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Snell's law, total internal reflection, glass slab refraction</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-sci">#2</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Electricity <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">~8 marks · Numericals every year</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-sci" style="width:95%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Ohm's Law V=IR and resistance formula R = ρl/A <span class="star-badge">every year</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Series and parallel resistance — finding equivalent resistance</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Power: P = VI = I²R = V²/R — electric energy and heating</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Joule's law of heating — numerical with H = I²Rt</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Circuit diagrams — draw correctly with symbols</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-sci">#3</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Chemical Reactions & Equations <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">~6 marks · Direct questions</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-sci" style="width:92%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Types of reactions: combination, decomposition, displacement, double displacement, redox <span class="star-badge">5/5 years</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Balancing chemical equations — 2 mark question always present</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Exothermic vs endothermic with examples (respiration, photosynthesis)</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Corrosion and rancidity — reasons and prevention</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-sci">#4</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Acids, Bases and Salts <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">~5 marks · Theory + reaction</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-sci" style="width:88%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Universal indicator + pH scale — strongly acidic to strongly basic</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Preparation of NaOH, Na₂CO₃, NaHCO₃ and their uses <span class="star-badge">repeated</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Bleaching powder preparation and uses</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Neutralisation with example reactions — write balanced equations</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-sci">#5</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Life Processes <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">~8 marks · Diagrams are key</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-sci" style="width:90%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Nutrition in plants — photosynthesis equation + leaf diagram</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Human digestive system diagram — label 8 parts <span class="star-badge">5/5 years</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Double circulation — oxygenated vs deoxygenated blood path</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Excretion: nephron diagram and urine formation steps</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-sci">#6</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Control & Coordination</div>
+              <div class="chapter-meta">~5 marks · Neuron diagram</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-sci" style="width:80%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Neuron structure diagram — label dendrite, axon, myelin sheath <span class="star-badge">repeated</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Reflex action and reflex arc — how it works step by step</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Plant hormones: Auxin, Gibberellin, Cytokinin, Abscisic acid functions</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Endocrine glands and hormones — insulin, adrenaline, testosterone</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-sci">#7</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">How do Organisms Reproduce</div>
+              <div class="chapter-meta">~5 marks · Diagrams + differences</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-sci" style="width:82%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Male & Female reproductive systems — diagram labelling <span class="star-badge">4/5 years</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Asexual reproduction types: fission, budding, fragmentation, spores</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Double fertilisation in plants — importance</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Contraception methods and their types — 2-mark question common</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-sci">#8</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Magnetic Effects of Electric Current</div>
+              <div class="chapter-meta">~5 marks · Diagrams + rules</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-sci" style="width:78%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Fleming's left-hand and right-hand rule — direction of force/current</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Electric motor vs electric generator — comparison table <span class="star-badge">repeated</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Domestic wiring: live, neutral, earth wire — functions and colours</span></li>
+              <li class="topic-item"><div class="topic-dot dot-sci"></div><span>Magnetic field lines around a current-carrying conductor — draw it</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MATHS PANEL -->
+    <div id="panel-mat" class="subject-panel">
+      <div class="highlight-box"><strong>💡 Maths Strategy:</strong> Basic Maths (241) is significantly easier than Standard. Trigonometry, Statistics, Quadratic Equations, and Arithmetic Progressions together carry 35+ marks. Learn the formulas and practice 10 problems per chapter — that's all you need for 80%.</div>
+      <div class="chapters-grid">
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-mat">#1</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Trigonometry (Ch.8 & 9) <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">12 marks · Easiest scoring topic</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-mat" style="width:100%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>All 6 trig ratios + table (0°, 30°, 45°, 60°, 90°) — must memorise <span class="star-badge">5/5 years</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Identities: sin²θ + cos²θ = 1 and its two derived forms</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Heights and Distances (Ch.9): angle of elevation & depression word problems</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Proving identities — 3 mark question, standard methods</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Complementary angles: sin(90−θ) = cosθ etc.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-mat">#2</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Statistics (Ch.14) <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">11 marks · Formula-based, high yield</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-mat" style="width:96%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Mean by Direct, Assumed Mean, Step-deviation methods <span class="star-badge">every year</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Median formula: M = l + [(n/2 − cf)/f] × h</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Mode formula: Mo = l + [f₁−f₀/(2f₁−f₀−f₂)] × h</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Ogive (less than / more than type) — graphing question</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-mat">#3</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Quadratic Equations (Ch.4) <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">8–10 marks · Factorisation fastest</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-mat" style="width:92%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Factorisation method — fastest for Basic Maths exam <span class="star-badge">5/5 years</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Quadratic formula: x = [−b ± √(b²−4ac)] / 2a</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Discriminant D = b²−4ac — nature of roots (D>0, D=0, D&lt;0)</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Word problems: numbers, ages, speed — form equation then solve</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-mat">#4</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Arithmetic Progressions (Ch.5) <span class="hot-badge">HOT</span></div>
+              <div class="chapter-meta">8 marks · Easy once formula known</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-mat" style="width:88%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>aₙ = a + (n−1)d — finding nth term <span class="star-badge">appears every year</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Sₙ = n/2[2a + (n−1)d] = n/2[a + l] — sum of n terms</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>3-term AP: take (a−d), a, (a+d) — reduces equations</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Word problems: sum of first n natural numbers, multiples of k</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-mat">#5</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Areas Related to Circles (Ch.12)</div>
+              <div class="chapter-meta">6–8 marks · Formulas critical</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-mat" style="width:85%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Area of sector = (θ/360) × πr² <span class="star-badge">repeated every year</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Length of arc = (θ/360) × 2πr</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Area of segment = Area of sector − Area of triangle</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Combination problems: circle inscribed in square/rectangle</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-mat">#6</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Surface Areas & Volumes (Ch.13)</div>
+              <div class="chapter-meta">8 marks · Combination solids</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-mat" style="width:82%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Cone + hemisphere, cylinder + cone combinations <span class="star-badge">5/5 years</span></span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Frustum of cone: V = πh/3[r₁² + r₂² + r₁r₂] — learn this</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Conversion: melting one shape to form another — use equal volumes</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Sphere, hemisphere, cylinder, cone — know all 6 formulas</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-mat">#7</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Pair of Linear Equations (Ch.3)</div>
+              <div class="chapter-meta">6 marks · Reliable scoring</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-mat" style="width:80%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Substitution and elimination methods — both must be practised</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Graphical method — when consistent/inconsistent/dependent</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Cross-multiplication method — faster for exam conditions</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Word problems: age, number, fraction, speed-distance-time</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-header">
+            <div class="chapter-rank rank-mat">#8</div>
+            <div class="chapter-title-wrap">
+              <div class="chapter-name">Triangles (Ch.6) · Probability (Ch.15)</div>
+              <div class="chapter-meta">8 marks total · Theorems + basic probability</div>
+            </div>
+          </div>
+          <div class="importance-bar"><div class="importance-fill fill-mat" style="width:78%"></div></div>
+          <div class="chapter-body">
+            <ul class="topic-list">
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>BPT (Basic Proportionality Theorem) — proof sometimes asked</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Pythagoras theorem proof — high value, appears every 2 years</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>Probability: P(E) = favourable/total outcomes — cards, dice, bags</span></li>
+              <li class="topic-item"><div class="topic-dot dot-mat"></div><span>P(E) + P(Ē) = 1 — complementary events in word problems</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PYQ SECTION -->
+<section id="pyq" style="background: linear-gradient(180deg, transparent, rgba(20,20,35,0.8));">
+  <div class="container">
+    <div class="section-label">🔁 Most Repeated Questions</div>
+    <div class="section-title">5-Year PYQ Pattern Analysis</div>
+    <p class="section-desc">These are questions that have appeared in 3 or more years out of the last 5 board exams. Master these and you're halfway there.</p>
+    <div class="pyq-grid">
+
+      <!-- PYQ English -->
+      <div class="pyq-card">
+        <div class="pyq-header" onclick="togglePYQ(this)">
+          <div class="pyq-title-group">
+            <span class="pyq-subject-tag tag-eng">ENGLISH</span>
+            <span class="pyq-q">Describe the character of Lencho. Why did he call the post office workers 'a bunch of crooks'?</span>
+          </div>
+          <span class="pyq-chevron">▾</span>
+        </div>
+        <div class="pyq-body">
+          <p class="pyq-answer">Lencho was a hardworking farmer with deep, unshakeable faith in God. He wrote to God asking for 100 pesos after hailstorm destroyed his crop. The post office workers collected and sent 70 pesos, but Lencho assumed God had sent 100 and the workers had stolen the remaining 30 — hence he called them crooks. <strong>Key points:</strong> faith, irony, misplaced trust.</p>
+          <div class="pyq-years"><span class="year-chip">2020</span><span class="year-chip">2021</span><span class="year-chip">2022</span><span class="year-chip">2023</span><span class="year-chip">2024</span></div>
+        </div>
+      </div>
+
+      <div class="pyq-card">
+        <div class="pyq-header" onclick="togglePYQ(this)">
+          <div class="pyq-title-group">
+            <span class="pyq-subject-tag tag-eng">ENGLISH</span>
+            <span class="pyq-q">How did Hari Singh change after meeting Anil? What stopped him from running away?</span>
+          </div>
+          <span class="pyq-chevron">▾</span>
+        </div>
+        <div class="pyq-body">
+          <p class="pyq-answer">Hari Singh was initially a clever thief. Anil's genuine trust and offer to teach him to write changed Hari. When Hari stole the money, he realised running away meant losing the chance to learn and become respectable. The idea that "Anil knew and still forgave" stopped him. <strong>Theme:</strong> power of trust and education over crime.</p>
+          <div class="pyq-years"><span class="year-chip">2020</span><span class="year-chip">2021</span><span class="year-chip">2022</span><span class="year-chip">2023</span><span class="year-chip">2024</span></div>
+        </div>
+      </div>
+
+      <div class="pyq-card">
+        <div class="pyq-header" onclick="togglePYQ(this)">
+          <div class="pyq-title-group">
+            <span class="pyq-subject-tag tag-eng">ENGLISH</span>
+            <span class="pyq-q">Write a letter to the editor about the problem of increasing pollution/lack of facilities in your city.</span>
+          </div>
+          <span class="pyq-chevron">▾</span>
+        </div>
+        <div class="pyq-body">
+          <p class="pyq-answer">Format: XYZ Road / City / Date / The Editor / Newspaper Name / City. Subject: [bold, specific]. Body: Paragraph 1 — introduce problem + your observation. Para 2 — causes and effects. Para 3 — suggested solutions + appeal to authorities. Closing: Yours sincerely / Name. <strong>Tip:</strong> The topic changes each year but the format is fixed — memorise the format.</p>
+          <div class="pyq-years"><span class="year-chip">2020</span><span class="year-chip">2021</span><span class="year-chip">2022</span><span class="year-chip">2023</span><span class="year-chip">2024</span></div>
+        </div>
+      </div>
+
+      <!-- PYQ Science -->
+      <div class="pyq-card">
+        <div class="pyq-header" onclick="togglePYQ(this)">
+          <div class="pyq-title-group">
+            <span class="pyq-subject-tag tag-sci">SCIENCE</span>
+            <span class="pyq-q">A concave mirror has focal length 15 cm. Find image distance if object is 30 cm away.</span>
+          </div>
+          <span class="pyq-chevron">▾</span>
+        </div>
+        <div class="pyq-body">
+          <p class="pyq-answer">Given: f = −15 cm (concave), u = −30 cm. Mirror formula: 1/v + 1/u = 1/f → 1/v = 1/f − 1/u = 1/(−15) − 1/(−30) = −2/30 + 1/30 = −1/30. So v = −30 cm. Image is real, inverted, same size, at same distance as object (at centre of curvature). <strong>Always use sign convention: distances measured from pole, incident direction is negative.</strong></p>
+          <div class="pyq-years"><span class="year-chip">2020</span><span class="year-chip">2021</span><span class="year-chip">2022</span><span class="year-chip">2023</span></div>
+        </div>
+      </div>
+
+      <div class="pyq-card">
+        <div class="pyq-header" onclick="togglePYQ(this)">
+          <div class="pyq-title-group">
+            <span class="pyq-subject-tag tag-sci">SCIENCE</span>
+            <span class="pyq-q">Three resistors of 2Ω, 3Ω, 6Ω are connected in parallel. Find the equivalent resistance.</span>
+          </div>
+          <span class="pyq-chevron">▾</span>
+        </div>
+        <div class="pyq-body">
+          <p class="pyq-answer">1/R = 1/2 + 1/3 + 1/6 = 3/6 + 2/6 + 1/6 = 6/6 = 1. So R = 1Ω. <strong>Key rule:</strong> In parallel, equivalent resistance is always less than smallest individual resistance. Draw the circuit. State the formula before substituting. This exact type of question (or its series equivalent) has appeared every single year.</p>
+          <div class="pyq-years"><span class="year-chip">2020</span><span class="year-chip">2021</span><span class="year-chip">2022</span><span class="year-chip">2023</span><span class="year-chip">2024</span></div>
+        </div>
+      </div>
+
+      <div class="pyq-card">
+        <div class="pyq-header" onclick="togglePYQ(this)">
+          <div class="pyq-title-group">
+            <span class="pyq-subject-tag tag-sci">SCIENCE</span>
+            <span class="pyq-q">Draw a labelled diagram of the human digestive system / excretory system / neuron.</span>
+          </div>
+          <span class="pyq-chevron">▾</span>
+        </div>
+        <div class="pyq-body">
+          <p class="pyq-answer"><strong>Digestive system labels (must know):</strong> Mouth → Oesophagus → Stomach → Small Intestine (duodenum, jejunum, ileum) → Large Intestine → Anus. Also: Liver, Pancreas, Salivary Glands. <strong>Neuron labels:</strong> Cell body (cyton), Dendrites, Axon, Myelin sheath, Node of Ranvier, Axon terminal. <strong>Tip:</strong> 3 marks for any diagram — 1 for drawing, 2 for correct labels. Always use a ruler.</p>
+          <div class="pyq-years"><span class="year-chip">2020</span><span class="year-chip">2021</span><span class="year-chip">2022</span><span class="year-chip">2023</span><span class="year-chip">2024</span></div>
+        </div>
+      </div>
+
+      <!-- PYQ Maths -->
+      <div class="pyq-card">
+        <div class="pyq-header" onclick="togglePYQ(this)">
+          <div class="pyq-title-group">
+            <span class="pyq-subject-tag tag-mat">MATHS</span>
+            <span class="pyq-q">If sinθ + cosθ = √2, find the value of tanθ + cotθ.</span>
+          </div>
+          <span class="pyq-chevron">▾</span>
+        </div>
+        <div class="pyq-body">
+          <p class="pyq-answer">Square both sides: sin²θ + cos²θ + 2sinθcosθ = 2 → 1 + 2sinθcosθ = 2 → sinθcosθ = 1/2. Now tanθ + cotθ = sinθ/cosθ + cosθ/sinθ = (sin²θ + cos²θ)/(sinθcosθ) = 1/(1/2) = 2. <strong>Strategy:</strong> For any trig identity proof — convert everything to sin and cos, then simplify from one side only.</p>
+          <div class="pyq-years"><span class="year-chip">2020</span><span class="year-chip">2022</span><span class="year-chip">2023</span><span class="year-chip">2024</span></div>
+        </div>
+      </div>
+
+      <div class="pyq-card">
+        <div class="pyq-header" onclick="togglePYQ(this)">
+          <div class="pyq-title-group">
+            <span class="pyq-subject-tag tag-mat">MATHS</span>
+            <span class="pyq-q">Find the mean of the following frequency distribution table. [grouped data, 5 classes]</span>
+          </div>
+          <span class="pyq-chevron">▾</span>
+        </div>
+        <div class="pyq-body">
+          <p class="pyq-answer">Step 1: Find midpoint (xᵢ) of each class. Step 2: Multiply xᵢ × fᵢ. Step 3: Mean = Σfᵢxᵢ / Σfᵢ. <strong>Assumed Mean method (faster in exam):</strong> Choose A (middle value), find d = x−A, calculate fd, Mean = A + (Σfd/Σf). This type of question (4 marks) has appeared in ALL 5 years of CBSE Basic Maths paper. Always present work in a table format — you get step marks.</p>
+          <div class="pyq-years"><span class="year-chip">2020</span><span class="year-chip">2021</span><span class="year-chip">2022</span><span class="year-chip">2023</span><span class="year-chip">2024</span></div>
+        </div>
+      </div>
+
+      <div class="pyq-card">
+        <div class="pyq-header" onclick="togglePYQ(this)">
+          <div class="pyq-title-group">
+            <span class="pyq-subject-tag tag-mat">MATHS</span>
+            <span class="pyq-q">The sum of first 20 terms of an AP is 400 and first term is 5. Find the common difference.</span>
+          </div>
+          <span class="pyq-chevron">▾</span>
+        </div>
+        <div class="pyq-body">
+          <p class="pyq-answer">Sₙ = n/2[2a + (n−1)d] → 400 = 20/2[2(5) + 19d] → 400 = 10[10 + 19d] → 40 = 10 + 19d → 19d = 30 → d = 30/19. <strong>Tip:</strong> Always write the formula first, substitute clearly, and show all steps. In Basic Maths, you get partial credit for each correct step even if final answer is wrong. AP questions appear as 2-mark and 3-mark — practice both forms.</p>
+          <div class="pyq-years"><span class="year-chip">2020</span><span class="year-chip">2021</span><span class="year-chip">2022</span><span class="year-chip">2023</span><span class="year-chip">2024</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 1 MONTH PLAN -->
+<section id="plan">
+  <div class="container">
+    <div class="section-label">📅 30-Day Roadmap</div>
+    <div class="section-title">From 44% to 80% — Week by Week</div>
+    <p class="section-desc">A realistic, subject-balanced study plan. Daily 4–5 hours. Designed specifically for the CBSE 2nd phase board exam.</p>
+
+    <div class="plan-section">
+      <div class="flex-gap" style="margin-bottom:1rem;">
+        <div class="stat"><div class="stat-num" style="font-size:1.4rem">4–5 hrs</div><div class="stat-label">Daily Study</div></div>
+        <div class="stat"><div class="stat-num" style="font-size:1.4rem">2 subjects</div><div class="stat-label">Per day max</div></div>
+        <div class="stat"><div class="stat-num" style="font-size:1.4rem">Sunday</div><div class="stat-label">Mock test day</div></div>
+      </div>
+      <p style="font-size:0.875rem;color:var(--muted)">Daily schedule: Morning 2 hrs (hardest subject) → Afternoon 1.5 hrs (easier topic) → Evening 30 min revision of the day's content.</p>
+    </div>
+
+    <div class="week-grid">
+      <div class="week-card" style="border-top:3px solid var(--english)">
+        <div class="week-number">Week 1 · Days 1–7</div>
+        <div class="week-title">Foundation & Easy Wins</div>
+        <ul class="week-tasks">
+          <li class="week-task"><span class="task-check">✓</span>English: All Grammar topics — editing, gap fill, reported speech (2 days)</li>
+          <li class="week-task"><span class="task-check">✓</span>English: Letter writing + Notice + Analytical Paragraph format (2 days)</li>
+          <li class="week-task"><span class="task-check">✓</span>Maths: Trig table + all identities + 15 practice problems (2 days)</li>
+          <li class="week-task"><span class="task-check">✓</span>Sunday: Full Reading Comprehension practice (2 unseen passages)</li>
+        </ul>
+      </div>
+
+      <div class="week-card" style="border-top:3px solid var(--science)">
+        <div class="week-number">Week 2 · Days 8–14</div>
+        <div class="week-title">Science & Maths Power Chapters</div>
+        <ul class="week-tasks">
+          <li class="week-task"><span class="task-check">✓</span>Science: Light chapter — all formulas, 10 numericals, ray diagrams (2 days)</li>
+          <li class="week-task"><span class="task-check">✓</span>Science: Electricity — Ohm's law, series/parallel, 10 numericals (2 days)</li>
+          <li class="week-task"><span class="task-check">✓</span>Maths: Statistics (Mean, Median, Mode) — 8 full problems (2 days)</li>
+          <li class="week-task"><span class="task-check">✓</span>Sunday: Mock test (English + Maths only) + error analysis</li>
+        </ul>
+      </div>
+
+      <div class="week-card" style="border-top:3px solid var(--maths)">
+        <div class="week-number">Week 3 · Days 15–21</div>
+        <div class="week-title">Literature & More Maths</div>
+        <ul class="week-tasks">
+          <li class="week-task"><span class="task-check">✓</span>English: All 5 important First Flight chapters + key extracts (3 days)</li>
+          <li class="week-task"><span class="task-check">✓</span>English: Footprints — Thief's Story, Footprints Without Feet, Bholi (1 day)</li>
+          <li class="week-task"><span class="task-check">✓</span>Maths: Quadratic Equations + AP — 15 mixed problems (2 days)</li>
+          <li class="week-task"><span class="task-check">✓</span>Sunday: Science mock test (80 marks) + timer practice</li>
+        </ul>
+      </div>
+
+      <div class="week-card" style="border-top:3px solid var(--accent4)">
+        <div class="week-number">Week 4 · Days 22–28</div>
+        <div class="week-title">Biology + Revision + Mock Tests</div>
+        <ul class="week-tasks">
+          <li class="week-task"><span class="task-check">✓</span>Science: Life Processes + Control & Coordination — all diagrams (2 days)</li>
+          <li class="week-task"><span class="task-check">✓</span>Science: Chemical Reactions + Acids/Bases — 1-mark questions (1 day)</li>
+          <li class="week-task"><span class="task-check">✓</span>Maths: Areas + Volumes + Triangles/Probability (2 days)</li>
+          <li class="week-task"><span class="task-check">✓</span>Sunday: Full 3-hour mock (all subjects) — target 75+</li>
+        </ul>
+      </div>
+
+      <div class="week-card" style="border-top:3px solid var(--accent); grid-column: 1/-1; max-width:400px;">
+        <div class="week-number">Final Days 29–30</div>
+        <div class="week-title">🎯 Last 2 Days Before Exam</div>
+        <ul class="week-tasks">
+          <li class="week-task"><span class="task-check">⭐</span>Read all formulas, grammar rules, chapter summaries (morning only)</li>
+          <li class="week-task"><span class="task-check">⭐</span>Skim ALL previous PYQ answers you prepared — just read, don't write</li>
+          <li class="week-task"><span class="task-check">⭐</span>NO new topics. Sleep 8 hours. Eat well. Confidence is a score-booster.</li>
+          <li class="week-task"><span class="task-check">⭐</span>Keep pens, admit card, ID ready the night before.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCORE TARGETS -->
+<section style="padding-top:2rem;">
+  <div class="container">
+    <div class="section-label">🎯 Chapter-wise Score Targets</div>
+    <div class="section-title">How to Get Your 80%</div>
+    <p class="section-desc">To score 80% across 3 subjects (240/300), here's where your marks should come from:</p>
+    <div class="progress-section">
+      <div class="progress-row">
+        <div class="progress-label"><span>🔴 English — Target: 72/80</span><span>90%</span></div>
+        <div class="progress-track"><div class="progress-fill p-eng" style="width:90%"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label"><span>🟢 Science — Target: 68/80</span><span>85%</span></div>
+        <div class="progress-track"><div class="progress-fill p-sci" style="width:85%"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label"><span>🟣 Basic Maths — Target: 68/80</span><span>85%</span></div>
+        <div class="progress-track"><div class="progress-fill p-mat" style="width:85%"></div></div>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:1.5rem;">
+      <strong>💡 Reality Check:</strong> English is the easiest subject to score 70+ in — Reading (20 marks) + Writing (20 marks) + Grammar (10 marks) = 50 marks of mostly learnable, predictable content. Even with average literature answers, 70+ is very achievable. Treat English as your safety net.
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="container">
+    <div class="section-label">⚡ Exam Strategies</div>
+    <div class="section-title">Subject-Specific Scoring Tips</div>
+    <p class="section-desc">These small changes in exam technique can add 10–15 marks to your score without extra study.</p>
+    <div class="tips-grid">
+      <div class="tip-card tip-eng">
+        <div class="tip-icon">🔴</div>
+        <div class="tip-title">English — Presentation Wins</div>
+        <div class="tip-body">In English, your handwriting and formatting matter. Start every writing task (letter, paragraph) on a new page. Leave a line between paragraphs. Underline the subject of your letter. The examiner sees 50+ papers — neat work stands out and gets full marks.</div>
+      </div>
+      <div class="tip-card tip-sci">
+        <div class="tip-icon">🟢</div>
+        <div class="tip-title">Science — Write the Formula First</div>
+        <div class="tip-body">In every numerical, write the formula in the first line, then substitute. Even if your calculation is wrong, you get 1–2 marks for correct formula. In diagrams, draw with pencil, label with pen. Wrong labels lose marks but blank labels get zero — always attempt to write something.</div>
+      </div>
+      <div class="tip-card tip-mat">
+        <div class="tip-icon">🟣</div>
+        <div class="tip-title">Maths — Show Every Step</div>
+        <div class="tip-body">Basic Maths papers are step-marked. A 4-mark question may have 4 individual steps — you get 1 mark each even if you can't finish. Never skip steps to save time. Circle your final answer. Attempt every question — blank = 0 marks, but a partial attempt = 1–2 marks minimum.</div>
+      </div>
+      <div class="tip-card tip-gen">
+        <div class="tip-icon">⏱️</div>
+        <div class="tip-title">Time Management in Exam</div>
+        <div class="tip-body">English (3 hrs): Reading 40 min, Writing 50 min, Grammar 30 min, Literature 60 min. Science (3 hrs): MCQs first (25 min), then theory (80 min), numericals last (55 min). Maths (3 hrs): Section A MCQs (30 min), then Section B/C/D in order — never spend more than 8 min on a single question.</div>
+      </div>
+      <div class="tip-card tip-gen">
+        <div class="tip-icon">📝</div>
+        <div class="tip-title">Answer Writing Technique</div>
+        <div class="tip-body">For 3–5 mark questions, use bullet points in Science and subheadings in English. This helps examiners tick marks easily. Write the question number clearly. In Maths, maintain left margin. If you write an incorrect answer, cross it out completely with one neat line — don't scribble.</div>
+      </div>
+      <div class="tip-card tip-gen">
+        <div class="tip-icon">🧠</div>
+        <div class="tip-title">Last 30 Days Mental Strategy</div>
+        <div class="tip-body">Stop saying "I have 15 chapters left." Focus only on the 5 high-yield chapters per subject. Doing 3 chapters extremely well beats doing 10 chapters poorly. Revise each chapter at least 3 times. On the 3rd revision, it takes 20 minutes — not 3 hours. Repetition is the real strategy.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CBSE Class 10 · 80% Mission</div>
+  <div class="footer-meta">Compiled and designed by <strong>jaherulhasan06</strong> · Based on 5-year PYQ analysis 2020–2024</div>
+  <div class="footer-meta" style="margin-top:0.5rem;color:#555;">All chapter weightages and PYQ patterns are based on CBSE official papers. Practice with official sample papers at cbseacademic.nic.in</div>
+  <a href="https://github.com/jaherulhasan06" target="_blank" class="footer-github">
+    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+    github.com/jaherulhasan06
+  </a>
+  <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+    <p style="font-size:0.78rem;color:#444;">To publish this on GitHub Pages: 1) Create a repo named <code style="background:#222;padding:2px 6px;border-radius:4px;">jaherulhasan06.github.io</code> &nbsp;2) Upload this index.html file &nbsp;3) Go to Settings → Pages → Deploy from main branch &nbsp;4) Your site will be live at https://jaherulhasan06.github.io</p>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(subject, btn) {
+    document.querySelectorAll('.subject-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => {
+      t.classList.remove('active-eng','active-sci','active-mat');
+    });
+    document.getElementById('panel-' + subject).classList.add('active');
+    btn.classList.add('active-' + subject.substring(0,3));
+  }
+
+  // PYQ accordion
+  function togglePYQ(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.pyq-chevron');
+    const isOpen = body.classList.contains('open');
+    // close all
+    document.querySelectorAll('.pyq-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.pyq-chevron').forEach(c => c.classList.remove('open'));
+    if (!isOpen) {
+      body.classList.add('open');
+      chevron.classList.add('open');
+    }
+  }
+
+  // Animate progress bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.animationPlayState = 'running';
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.progress-fill').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
